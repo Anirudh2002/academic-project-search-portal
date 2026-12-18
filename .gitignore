@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# Department documents hold personal data: keep them on the server only
+app/static/department/*
+!app/static/department/README.md

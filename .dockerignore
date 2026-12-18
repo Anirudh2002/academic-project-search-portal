@@ -1,0 +1,8 @@
+.env
+.git
+__pycache__/
+*.pyc
+.venv/
+venv/
+app/static/department/*
+!app/static/department/README.md
