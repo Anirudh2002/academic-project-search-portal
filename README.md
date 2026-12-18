@@ -4,11 +4,17 @@ A web portal built during my internship at **VidhyaSangham e-Learning Solutions*
 
 Built with **FastAPI**, **PostgreSQL full-text search**, **SQLAlchemy** and **Pandas**.
 
-![Search results](docs/screenshots/search_results.png)
+## Demo
+
+![Walkthrough: search, suggestions, admin login, Excel upload](docs/demo/portal_demo.gif)
+
+Searching by keyword and by guide, suggestions while typing, admin login, browsing a year's projects, uploading a new year from Excel, and finding the new projects straight away. [Full-speed MP4](docs/demo/portal_demo.mp4)
 
 > All data in the screenshots and in `sample_data/` is made up for demonstration. No real student or staff details are included in this repository.
 
 ## Features
+
+![Search results](docs/screenshots/search_results.png)
 
 **Search**
 - Full-text search over every academic year at once, or a single year
@@ -80,7 +86,7 @@ cp .env.example .env     # then set the database URLs and an admin password
 uvicorn app.main:app --reload
 ```
 
-Open http://localhost:8000, go to **Admin Access**, log in with the credentials from `.env`, and upload `sample_data/demo_2024_25.xlsx` as table `2024_25`. The year then appears in the search page.
+Open http://localhost:8000, go to **Admin Access**, log in with the credentials from `.env`, and upload `sample_data/demo_2024_25.xlsx` as table `2024_25` (there are also `demo_2023_24` and `demo_2022_23`). The year then appears in the search page.
 
 ### With Docker
 
