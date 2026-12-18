@@ -1,6 +1,6 @@
 # Academic Project Search Portal
 
-A web portal for the Information Science and Engineering (ISE) department at Dayananda Sagar College of Engineering, Bangalore. Students and staff can search final-year projects across academic years by title, guide or keyword. Admins manage each year's projects from a dashboard and bulk-import them from the department's Excel sheets.
+A web portal built during my internship at **VidhyaSangham e-Learning Solutions** for the Information Science and Engineering (ISE) department at Dayananda Sagar College of Engineering, Bangalore. Students and staff can search final-year projects across academic years by title, guide or keyword. Admins manage each year's projects from a dashboard and bulk-import them from the department's Excel sheets.
 
 Built with **FastAPI**, **PostgreSQL full-text search**, **SQLAlchemy** and **Pandas**.
 
@@ -113,5 +113,5 @@ Python · FastAPI · Uvicorn · SQLAlchemy (async) · asyncpg · PostgreSQL full
 
 ## Author
 
-**Anirudh Bharadwaj Ramesh**, built as an undergraduate project for the ISE department, Dayananda Sagar College of Engineering.
+**Anirudh Bharadwaj Ramesh**, built during an internship at VidhyaSangham e-Learning Solutions, for the ISE department at Dayananda Sagar College of Engineering.
 [GitHub](https://github.com/Anirudh2002) · [LinkedIn](https://www.linkedin.com/in/anirudh-bharadwaj-ramesh)
