@@ -8,7 +8,7 @@ Built with **FastAPI**, **PostgreSQL full-text search**, **SQLAlchemy** and **Pa
 
 ![Walkthrough: search, suggestions, admin login, Excel upload](docs/demo/portal_demo.gif)
 
-A 70-second tour of every part of the portal: suggestions while typing, keyword, title, guide and single-year searches, opening a project's outcome proof, report and slides, the no-results state, the help chatbot, admin login (wrong password, then right), browsing and paging a year's projects, editing a record, the delete-table safeguard, downloading the Excel template, uploading a new year, and finding its projects straight away. [MP4 version](docs/demo/portal_demo.mp4)
+An 80-second tour of every part of the portal: suggestions while typing, keyword, title, guide and single-year searches, opening a project's outcome proof, report and slides, the no-results state, the help chatbot, admin login (wrong password, then right), browsing and paging a year's projects, editing a record, the delete-table safeguard, downloading the Excel template, uploading a new year, and finding its projects straight away. [MP4 version](docs/demo/portal_demo.mp4)
 
 > All data in the screenshots, `sample_data/` and `app/static/demo_docs/` is made up for demonstration. No real student or staff details are included in this repository.
 
