@@ -8,7 +8,7 @@ Built with **FastAPI**, **PostgreSQL full-text search**, **SQLAlchemy** and **Pa
 
 ![Walkthrough: search, suggestions, admin login, Excel upload](docs/demo/portal_demo.gif)
 
-Searching by keyword and by guide, suggestions while typing, admin login, browsing a year's projects, uploading a new year from Excel, and finding the new projects straight away. [Full-speed MP4](docs/demo/portal_demo.mp4)
+A 70-second tour of every part of the portal: suggestions while typing, keyword, title, guide and single-year searches, the no-results state, the help chatbot, admin login (wrong password, then right), browsing and paging a year's projects, editing a record, the delete-table safeguard, downloading the Excel template, uploading a new year, and finding its projects straight away. [MP4 version](docs/demo/portal_demo.mp4)
 
 > All data in the screenshots and in `sample_data/` is made up for demonstration. No real student or staff details are included in this repository.
 
@@ -110,6 +110,7 @@ While preparing the project for GitHub I fixed several issues in the original co
 - **Column names checked.** Add and edit requests put column names straight into SQL. They are now checked against the table's real columns first.
 - **Excel import bugs.** Filling down blank cells copied one project's outcome onto the next project, and group numbers were saved as text, so editing or deleting an imported project failed. The import also now keeps the report and PPT link columns from the template.
 - **Suggestions.** They only matched whole words, so nothing appeared while typing. They now match partial words.
+- **Edit form** showed the internal search index as an editable field. It is now hidden and rebuilt by the database.
 - **Template download** pointed at the wrong path and always returned 404.
 - **Docker image** no longer copies `.env` (with the database password) into the image.
 

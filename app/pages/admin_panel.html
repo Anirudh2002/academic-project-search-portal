@@ -760,6 +760,7 @@
       editingRow = row;
       editForm.innerHTML = '';
       Object.entries(row).forEach(([key, val]) => {
+        if (key === 'search_vector') return;  // internal search index, rebuilt by the database
         const isDisabled = key === 'group_no';
         const displayName = key.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
         const fieldValue = Array.isArray(val) ? val.join(', ') : (val || '');
