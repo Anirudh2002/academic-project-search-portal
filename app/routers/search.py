@@ -272,7 +272,7 @@ async def get_years(db: AsyncSession = Depends(get_db)):
 async def full_text_search(
     year: str = Query(..., description="Table name shown in the dropdown or 'all'"),
     q:   str = Query(..., min_length=2),
-    search_type: Optional[str] = Query("all", regex="^(all|title|guide)$"),
+    search_type: Optional[str] = Query("all", pattern="^(all|title|guide)$"),
     db:  AsyncSession = Depends(get_db)
 ):
     results = await search_projects(year, q, db, search_type)
@@ -284,7 +284,7 @@ async def full_text_search(
 async def get_search_suggestions(
     year: str = Query(..., description="Table name shown in the dropdown or 'all'"),
     q:   str = Query(..., min_length=2),
-    search_type: Optional[str] = Query("all", regex="^(all|title|guide)$"),
+    search_type: Optional[str] = Query("all", pattern="^(all|title|guide)$"),
     db:  AsyncSession = Depends(get_db)
 ):
     suggestions = await get_suggestions(year, q, db, search_type)
