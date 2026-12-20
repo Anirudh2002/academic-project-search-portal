@@ -8,3 +8,4 @@ openpyxl
 psycopg2-binary
 python-dotenv>=0.19.0
 itsdangerous>=2.1.0
+pytest

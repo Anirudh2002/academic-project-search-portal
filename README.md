@@ -98,6 +98,14 @@ docker run --env-file .env -p 8000:8000 project-portal
 
 Secrets are passed in at run time and are never copied into the image.
 
+### Running the tests
+
+The unit tests cover the table name and column checks and the Excel/CSV import cleaning. They need no database:
+
+```bash
+pytest
+```
+
 ## Department documents
 
 The chatbot's timetables, proctor lists and syllabi contain staff and student details, so they are not in this repository. On the college server they go in `app/static/department/` (named as in [its README](app/static/department/README.md)). When a file is missing, the bot says it is not available instead of showing a broken link.
