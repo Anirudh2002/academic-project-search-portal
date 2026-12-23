@@ -100,7 +100,7 @@ Secrets are passed in at run time and are never copied into the image.
 
 ### Running the tests
 
-The unit tests cover the table name and column checks and the Excel/CSV import cleaning. They need no database:
+The unit tests cover the table name and column checks, the Excel/CSV import cleaning, and the search and suggestion helpers (query building, year filtering, result ordering). They need no database:
 
 ```bash
 pytest
