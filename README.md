@@ -100,7 +100,7 @@ Secrets are passed in at run time and are never copied into the image.
 
 ### Running the tests
 
-The unit tests cover the table name and column checks, the Excel/CSV import cleaning, the search and suggestion helpers (query building, year filtering, result ordering), and the admin login, session and row endpoints (auth guards, column checks, edit and delete queries), the table list, view and delete endpoints, and the page routes (admin panel redirect for anonymous users). They need no database:
+The unit tests cover the table name and column checks, the Excel/CSV import cleaning, the search and suggestion helpers (query building, year filtering, result ordering), and the admin login, session and row endpoints (auth guards, column checks, edit and delete queries), the table list, view and delete endpoints, the page routes (admin panel redirect for anonymous users), and the public `/years`, `/search/` and `/suggestions/` routes called over HTTP (query length and search type validation). They need no database:
 
 ```bash
 pytest
