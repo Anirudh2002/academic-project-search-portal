@@ -207,3 +207,31 @@ def test_admin_panel_served_to_logged_in_admin(main_module):
 def test_page_files_exist(main_module):
     for path in ("app/static/index.html", "app/pages/admin_login.html", "app/pages/admin_panel.html"):
         assert os.path.isfile(path), path
+
+
+def test_lifespan_creates_missing_tables_on_startup(main_module, monkeypatch):
+    created = []
+
+    class FakeConn:
+        async def run_sync(self, fn):
+            created.append(fn)
+
+    class FakeBegin:
+        async def __aenter__(self):
+            return FakeConn()
+
+        async def __aexit__(self, *exc):
+            return False
+
+    class FakeEngine:
+        def begin(self):
+            return FakeBegin()
+
+    monkeypatch.setattr(main_module, "engine", FakeEngine())
+
+    async def start_and_stop():
+        async with main_module.lifespan(main_module.app):
+            assert created == [main_module.Base.metadata.create_all]
+
+    run(start_and_stop())
+    assert len(created) == 1

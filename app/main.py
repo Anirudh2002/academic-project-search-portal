@@ -2,6 +2,8 @@
 
 import os
 import secrets
+from contextlib import asynccontextmanager
+
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import FileResponse, RedirectResponse
@@ -15,7 +17,16 @@ from app.routers.admin import router as admin_router
 # Load environment variables (DATABASE_URL, ADMIN_USERNAME, ADMIN_PASSWORD, SECRET_KEY)
 load_dotenv()
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Create any missing tables when the app starts."""
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 # Sessions for admin auth
 app.add_middleware(
@@ -54,9 +65,3 @@ async def admin_root():
 # Include API routers
 app.include_router(search_router, prefix="/api")
 app.include_router(admin_router, prefix="/api")
-
-@app.on_event("startup")
-async def startup():
-    # Create any missing tables
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
